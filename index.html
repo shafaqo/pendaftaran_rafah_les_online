@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Rafah - Pendaftaran</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QRCode Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- JsBarcode Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e67e22;
+            --secondary: #d35400;
+            --accent: #f39c12;
+            --light: #fff9f2;
+            --dark: #34495e;
+            --gray: #95a5a6;
+            --success: #2ecc71;
+            --light-gray: #f8f9fa;
+            --danger: #e74c3c;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #fff9f2 0%, #ffffff 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-logo {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            background: linear-gradient(to right, #f9a86e, #e67e22);
+            color: white;
+            padding: 20px 25px;
+            font-weight: 700;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-header i {
+            margin-right: 15px;
+            font-size: 2rem;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.05rem;
+        }
+
+        .form-description {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 6px;
+            line-height: 1.4;
+            padding: 8px 12px;
+            background: #fff9f2;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #f0e6d2;
+            border-radius: 14px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            background: #fff9f2;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
+            background: white;
+        }
+
+        .program-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .program-item {
+            background: #fff9f2;
+            border: 2px dashed var(--accent);
+            border-radius: 14px;
+            padding: 16px;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .program-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .program-item input {
+            width: auto;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        
+        .program-item label {
+            cursor: pointer;
+            display: inline;
+        }
+
+        .learning-style {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .style-option {
+            background: #f8f4e9;
+            border: 2px solid #f0e6d2;
+            border-radius: 14px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .style-option:hover {
+            border-color: var(--primary);
+            background: #fff3e0;
+        }
+
+        .style-option input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+        }
+
+        .style-option input:checked + label {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        
+        .style-option:has(input:checked) {
+            background: #ffe0b2;
+            border-color: var(--secondary);
+            transform: scale(1.02);
+        }
+
+        .style-option label {
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+
+        .other-grade-input {
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* Button Styles */
+        .btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.5);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* --- PRINT SECTION STYLES (Optimized for One Page) --- */
+        .print-section {
+            display: none;
+            background: white;
+            margin-top: 30px;
+            padding: 0;
+            width: 100%; 
+            /* A4 Ratio Calculation: 210mm width */
+            max-width: 210mm;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .print-paper {
+            background: white;
+            width: 100%;
+            /* Reduced padding to fit more content */
+            padding: 25px 35px;
+            border: 1px solid #ddd;
+            position: relative;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .print-header {
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 3px double var(--primary);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .print-header-text {
+            text-align: left;
+        }
+
+        .print-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem; /* Smaller than original */
+            color: var(--secondary);
+            margin-bottom: 0;
+            line-height: 1.2;
+        }
+
+        .print-header p {
+            font-size: 1rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        /* 2 Column Layout for Print to save vertical space */
+        .print-content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .print-column {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .print-row {
+            display: flex;
+            border-bottom: 1px dashed #eee;
+            padding: 3px 0; /* Compact padding */
+            font-size: 0.85rem; /* Smaller font for print */
+        }
+        
+        .print-row.full-width {
+            flex-direction: column;
+        }
+        
+        .print-row.full-width .print-label {
+            width: 100%;
+            margin-bottom: 2px;
+        }
+
+        .print-label {
+            width: 130px; /* Smaller label width */
+            font-weight: 700;
+            color: var(--dark);
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+
+        .print-value {
+            flex-grow: 1;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .section-title {
+            background: #fff3e0 !important;
+            padding: 5px 8px;
+            margin: 10px 0 5px 0;
+            font-weight: 700;
+            color: var(--primary);
+            border-left: 4px solid var(--secondary);
+            font-size: 0.95rem;
+            -webkit-print-color-adjust: exact;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .program-tags span {
+            display: inline-block;
+            background: var(--light-gray);
+            border: 1px solid #ddd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin: 1px;
+            font-size: 0.75rem;
+        }
+
+        /* Codes Section - Compact */
+        .codes-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px solid #eee;
+        }
+
+        .qr-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .qr-container img {
+            width: 80px !important; /* Force smaller size */
+            height: 80px !important;
+        }
+
+        .reg-id-box {
+            background: var(--dark) !important;
+            color: white !important;
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            font-family: monospace;
+            font-size: 1.1rem;
+            text-align: right;
+        }
+
+        .print-footer {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 5px;
+        }
+
+        .print-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            margin-bottom: 50px;
+        }
+
+        .print-button { background: linear-gradient(to right, var(--success), #27ae60); flex: 1; }
+        .pdf-button { background: linear-gradient(to right, #3498db, #2980b9); flex: 1; }
+        .back-button { background: #95a5a6; flex: 0.5; }
+
+        .additional-data {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .additional-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        #statusMessage {
+            display: none;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .status-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        @media (max-width: 600px) {
+            .program-section, .learning-style { grid-template-columns: 1fr; }
+            .print-content-wrapper { grid-template-columns: 1fr; }
+            .print-actions { flex-direction: column; }
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            body > *:not(.print-section) { display: none !important; }
+            .print-section {
+                display: block !important;
+                position: absolute;
+                top: 0; left: 0; width: 100%;
+                margin: 0; padding: 0;
+            }
+            .print-paper { border: none; padding: 0 20px; }
+            .print-actions { display: none !important; }
+            @page { margin: 10mm; size: A4; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-logo"><i class="fas fa-graduation-cap"></i></div>
+        <div class="loading-text">Mempersiapkan Pendaftaran Les Rafah</div>
+    </div>
+    
+    <div class="container" id="mainContainer">
+        
+        <div class="header">
+            <h1>Les Rafah</h1>
+            <p>Les Fleksibel & Terjangkau</p>
+            <span class="badge">Untuk Siswa TK, SD, SMP, SMA & Skill</span>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-user-graduate"></i> Formulir Pendaftaran
+            </div>
+            <div class="card-body">
+                <form id="registrationForm">
+                    <!-- Personal Information -->
+                    <div class="form-group">
+                        <label for="studentName">Nama Siswa <span style="color:red">*</span></label>
+                        <input type="text" id="studentName" placeholder="Contoh: Ahmad Fauzi" required>
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> ami menggunakan nama lengkap untuk identifikasi dan menyapa siswa dengan baik. Ini juga membantu kami mencatat progress belajar secara akurat dan membangun hubungan yang baik dengan siswa. 
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gradeLevel">Tingkat Kelas <span style="color:red">*</span></label>
+                        <select id="gradeLevel" required>
+                            <option value="">Pilih tingkat kelas</option>
+                            <option value="Belum Sekolah">Belum Sekolah</option>
+                            <option value="TK">TK</option>
+                            <option value="SD">SD</option>
+                            <option value="SMP">SMP</option>
+                            <option value="SMA">SMA</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Informasi ini membantu kami menyesuaikan materi dan metode pengajaran yang sesuai dengan kemampuan dan kurikulum yang sedang dipelajari siswa. Ini memastikan pembelajaran berjalan efektif dan tidak terlalu sulit atau terlalu mudah. 
+                        </div>
+                        <div class="other-grade-input" id="otherGradeInput">
+                            <input type="text" id="otherGrade" placeholder="Masukkan tingkat kelas">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="schoolName">Nama Sekolah</label>
+                        <input type="text" id="schoolName" placeholder="Contoh: MIN 1 Padangsidimpuan">
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Kami ingin menyesuaikan materi dengan kurikulum sekolah yang diikuti siswa untuk memastikan pembelajaran relevan dan mendukung pelajaran di sekolah. Ini membantu menghindari konflik dengan metode pengajaran di sekolah. 
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="parentName">Nama Orang Tua/Wali <span style="color:red">*</span></label>
+                        <input type="text" id="parentName" placeholder="Contoh: Budi Santoso" required>
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Kami memerlukan nama wali untuk komunikasi dan keamanan siswa. Informasi ini juga diperlukan untuk keperluan administrasi dan kontak darurat. Ini membantu kami membangun hubungan baik dengan pihak yang bertanggung jawab. 
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="parentPhone">Nomor Telepon (WA) <span style="color:red">*</span></label>
+                        <input type="tel" id="parentPhone" placeholder="Contoh: 0812-3456-7890" required>
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Nomor telepon diperlukan untuk komunikasi mengenai jadwal les, progres belajar, dan hal-hal penting lainnya. Kami akan menghubungi melalui WhatsApp atau telepon. Ini memastikan komunikasi yang lancar dan cepat. 
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergencyContact">Kontak Darurat</label>
+                        <input type="tel" id="emergencyContact" placeholder="Contoh: 0813-4567-8901">
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Untuk situasi darurat jika orang tua/wali tidak dapat dihubungi. Ini merupakan langkah keamanan untuk kenyamanan dan keselamatan siswa. Kami selalu mengutamakan keselamatan dan kenyamanan siswa. 
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Contoh: email@anda.com">
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Email digunakan untuk mengirim laporan progres belajar, informasi terkini, dan komunikasi resmi. Jika tidak diisi, kami akan menggunakan nomor telepon. Ini memberikan opsi komunikasi yang lebih formal dan terstruktur. 
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Alamat Lengkap</label>
+                        <textarea id="address" rows="3" placeholder="Alamat lengkap siswa..."></textarea>
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Alamat diperlukan untuk menentukan lokasi les yang paling dekat dan untuk pengiriman materi pembelajaran jika diperlukan. Ini membantu kami memberikan layanan yang lebih efisien dan sesuai dengan kebutuhan. Sementara ini kami buka di 2 tempat (Jl. Jati Raya Perumnas Pijorkoling Padangsidimpuan Tenggara & Jl. ST. Soripada Mulia Serasi Ujung Tanobato Padangsidimpuan Utara).
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Data Section -->
+                    <div class="additional-data">
+                        <h3 style="margin-bottom: 15px; color: var(--secondary);"><i class="fas fa-info-circle"></i> Informasi Tambahan</h3>
+                        <div class="additional-grid">
+                            <div class="form-group">
+                                <label for="academicPerformance">Prestasi Akademik</label>
+                                <select id="academicPerformance">
+                                    <option value="">Pilih prestasi</option>
+                                    <option value="Sangat Baik">Sangat Baik</option>
+                                    <option value="Baik">Baik</option>
+                                    <option value="Cukup">Cukup</option>
+                                    <option value="Kurang">Kurang</option>
+                                </select>
+                                <div class="form-description">
+Memahami level akademik siswa membantu kami merancang strategi pengajaran yang sesuai dengan kemampuan mereka. Ini memastikan tidak ada yang tertinggal atau merasa terlalu mudah. 
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="referralSource">Info Dari Mana?</label>
+                                <select id="referralSource">
+                                    <option value="">Pilih sumber</option>
+                                    <option value="Media Sosial">Media Sosial</option>
+                                    <option value="Teman">Teman</option>
+                                    <option value="Keluarga">Keluarga</option>
+                                    <option value="Spanduk">Spanduk</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="specialNeeds">Kebutuhan Khusus</label>
+                                <select id="specialNeeds">
+                                    <option value="">Tidak ada</option>
+                                    <option value="Disleksia">Disleksia</option>
+                                    <option value="ADHD">ADHD</option>
+                                    <option value="Penglihatan">Masalah Penglihatan</option>
+                                    <option value="Pendengaran">Masalah Pendengaran</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                                <div class="form-description">
+Memahami kebutuhan khusus membantu kami menyesuaikan metode pengajaran untuk memastikan kenyamanan dan efektivitas pembelajaran. Setiap siswa berhak mendapatkan pendidikan yang sesuai dengan kebutuhannya. 
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="paymentPreference">Metode Pembayaran</label>
+                                <select id="paymentPreference">
+                                    <option value="">Pilih metode</option>
+                                    <option value="Tunai">Tunai</option>
+                                    <option value="Transfer">Transfer Bank</option>
+                                    <option value="Dompet Digital">E-Wallet (GoPay/OVO/DANA)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="parentOccupation">Pekerjaan Orang Tua</label>
+                            <input type="text" id="parentOccupation" placeholder="Pekerjaan orang tua/wali">
+                            <div class="form-description">
+                                <strong>Kenapa diperlukan:</strong> Informasi ini membantu kami memahami latar belakang keluarga dan menyesuaikan komunikasi dengan orang tua/wali. Ini juga membantu kami memahami situasi ekonomi keluarga untuk penyesuaian layanan.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Program Selection -->
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Pilih Program</label>
+                        <div class="program-section">
+                            <div>
+                                <h4 style="color: var(--secondary); margin-bottom: 10px;">Program Akademik</h4>
+                                <div class="program-item"><label><input type="checkbox" name="program" value="Calistung"> Calistung</label></div>
+                                <div class="program-item"><label><input type="checkbox" name="program" value="Mengaji"> Mengaji</label></div>
+                                <div class="program-item"><label><input type="checkbox" name="program" value="Pelajaran Umum"> Pelajaran Umum</label></div>
+                                <div class="program-item"><label><input type="checkbox" name="program" value="Persiapan Ujian"> Persiapan Ujian</label></div>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--secondary); margin-bottom: 10px;">Program Skill</h4>
+                                <div class="program-item"><label><input type="checkbox" name="program" value="Persiapan Kerja"> Persiapan Kerja</label></div>
+                                <div class="program-item"><label><input type="checkbox" name="program" value="Coding & Komputer"> Coding & Komputer</label></div>
+                                <div class="program-item"><label><input type="checkbox" name="program" value="Desain & Bahasa"> Desain & Bahasa</label></div>
+                                <div class="program-item"><label><input type="checkbox" name="program" value="Marketing & Teknik"> Marketing & Teknik</label></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Learning Preferences -->
+                    <div class="form-group">
+                        <label>Gaya Belajar</label>
+                        <div class="learning-style">
+                            <div class="style-option">
+                                <input type="radio" id="visual" name="learningStyle" value="Visual" checked>
+                                <label for="visual"><br>Visual<br><small>(Gambar)</small></label>
+                            </div>
+                            <div class="style-option">
+                                <input type="radio" id="auditory" name="learningStyle" value="Auditory">
+                                <label for="auditory"><br>Auditory<br><small>(Suara)</small></label>
+                            </div>
+                            <div class="style-option">
+                                <input type="radio" id="kinesthetic" name="learningStyle" value="Kinesthetic">
+                                <label for="kinesthetic"><br>Kinesthetic<br><small>(Praktik)</small></label>
+                            </div>
+                        </div>
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Mengetahui cara belajar terbaik membantu kami menyesuaikan metode pengajaran sehingga lebih efektif dan menyenangkan. Setiap siswa memiliki preferensi belajar yang berbeda. 
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interests">Minat & Hobi</label>
+                        <textarea id="interests" rows="2" placeholder="Contoh: Menggambar, Sepak Bola..."></textarea>
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Mengetahui minat dan hobi siswa membantu kami mengintegrasikan materi dengan minat siswa, sehingga pembelajaran lebih menyenangkan dan efektif. Ini meningkatkan motivasi belajar siswa. 
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="challenges">Tantangan Belajar</label>
+                        <textarea id="challenges" rows="2" placeholder="Contoh: Sulit fokus, lemah di matematika..."></textarea>
+                        <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Mengetahui tantangan belajar membantu kami merancang strategi khusus untuk mengatasi kesulitan tersebut dan memastikan pembelajaran berjalan optimal. Ini memungkinkan kami memberikan dukungan yang tepat. 
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferredTime">Waktu Belajar</label>
+                        <select id="preferredTime">
+                            <option value="">Pilih waktu</option>
+                            <option value="Pagi (08.00-10.00)">Pagi (08.00-10.00)</option>
+                            <option value="Siang (10.00-12.00)">Siang (10.00-12.00)</option>
+                            <option value="Sore (13.00-15.00)">Sore (13.00-15.00)</option>
+                            <option value="Malam (15.00-17.00)">Malam (15.00-17.00)</option>
+                            <option value="Malam (17.00-19.00)">Malam (17.00-19.00)</option>
+                        </select>
+                         <div class="form-description">
+                            <strong>Kenapa diperlukan:</strong> Waktu belajar disesuaikan dengan kenyamanan siswa untuk memastikan konsentrasi optimal dan tidak mengganggu aktivitas lainnya. Ini membantu memaksimalkan hasil belajar. 
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-check-circle"></i> Daftar & Buat Formulir
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Printable Section (Designed for One Page A4) -->
+        <div id="printableSection" class="print-section">
+            <div class="print-paper" id="paperContent">
+                <div class="print-header">
+                    <div class="print-header-text">
+                        <h2>Les Rafah</h2>
+                        <p>Formulir Pendaftaran Siswa</p>
+                    </div>
+                    <div id="regIdDisplay" class="reg-id-box"></div>
+                </div>
+                
+                <!-- 2 Column Layout Container -->
+                <div class="print-content-wrapper">
+                    
+                    <!-- Left Column: Personal Data -->
+                    <div class="print-column">
+                        <div class="section-title">Data Pribadi</div>
+                        
+                        <div class="print-row">
+                            <div class="print-label">Nama Siswa:</div>
+                            <div class="print-value" id="printStudentName">-</div>
+                        </div>
+                        <div class="print-row">
+                            <div class="print-label">Tingkat Kelas:</div>
+                            <div class="print-value" id="printGradeLevel">-</div>
+                        </div>
+                        <div class="print-row">
+                            <div class="print-label">Asal Sekolah:</div>
+                            <div class="print-value" id="printSchoolName">-</div>
+                        </div>
+                        <div class="print-row">
+                            <div class="print-label">Orang Tua/Wali:</div>
+                            <div class="print-value" id="printParentName">-</div>
+                        </div>
+                         <div class="print-row">
+                            <div class="print-label">Pekerjaan Ortu:</div>
+                            <div class="print-value" id="printParentJob">-</div>
+                        </div>
+                        <div class="print-row">
+                            <div class="print-label">No. Telepon/WA:</div>
+                            <div class="print-value" id="printParentPhone">-</div>
+                        </div>
+                         <div class="print-row">
+                            <div class="print-label">Email:</div>
+                            <div class="print-value" id="printEmail">-</div>
+                        </div>
+                        
+                         <div class="section-title">Info Tambahan</div>
+                         <div class="print-row">
+                            <div class="print-label">Kebutuhan Khusus:</div>
+                            <div class="print-value" id="printSpecialNeeds">-</div>
+                        </div>
+                        <div class="print-row">
+                            <div class="print-label">Pembayaran:</div>
+                            <div class="print-value" id="printPaymentPreference">-</div>
+                        </div>
+                         <div class="print-row">
+                            <div class="print-label">Info Dari:</div>
+                            <div class="print-value" id="printReferralSource">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Programs & Preferences -->
+                    <div class="print-column">
+                        <div class="section-title">Program & Minat</div>
+                        <div class="print-row full-width">
+                            <div class="print-label">Program Pilihan:</div>
+                            <div class="print-value program-tags" id="printPrograms"></div>
+                        </div>
+                        <div class="print-row">
+                            <div class="print-label">Waktu Belajar:</div>
+                            <div class="print-value" id="printPreferredTime">-</div>
+                        </div>
+                        <div class="print-row">
+                            <div class="print-label">Gaya Belajar:</div>
+                            <div class="print-value" id="printLearningStyle">-</div>
+                        </div>
+                         <div class="print-row">
+                            <div class="print-label">Prestasi:</div>
+                            <div class="print-value" id="printAcademic">-</div>
+                        </div>
+                        
+                        <div class="print-row full-width">
+                            <div class="print-label">Minat/Hobi:</div>
+                            <div class="print-value" id="printInterests">-</div>
+                        </div>
+                        <div class="print-row full-width">
+                            <div class="print-label">Tantangan Belajar:</div>
+                            <div class="print-value" id="printChallenges">-</div>
+                        </div>
+
+                         <div class="section-title">Alamat</div>
+                         <div class="print-row full-width" style="border:none;">
+                            <div class="print-value" id="printAddress" style="font-size: 0.8rem;">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Codes Section -->
+                <div class="codes-section">
+                    <div class="qr-container">
+                        <div id="qrcode"></div>
+                        <div>
+                             <small style="display:block; color:#777">Scan untuk</small>
+                             <small style="display:block; color:#777">Data Digital</small>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <svg id="barcode"></svg>
+                    </div>
+                </div>
+                
+                <div class="print-footer">
+                    <p><strong>Les Rafah</strong> | Kota Padangsidimpuan | WA: 0822-7390-2728</p>
+                    <p><small>Dicetak pada: <span id="printDate"></span></small></p>
+                </div>
+            </div>
+            
+            <div id="statusMessage"></div>
+
+            <div class="print-actions">
+                <button class="btn back-button" onclick="editForm()">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="btn print-button" onclick="window.print()">
+                    <i class="fas fa-print"></i> Cetak
+                </button>
+                <button class="btn pdf-button" id="pdfButton">
+                    <i class="fas fa-file-pdf"></i> Download PDF (1 Halaman)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const overlay = document.getElementById('loadingOverlay');
+                if(overlay) {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => overlay.style.display = 'none', 500);
+                }
+            }, 1000);
+        });
+
+        document.getElementById('gradeLevel').addEventListener('change', function() {
+            const otherGradeInputDiv = document.getElementById('otherGradeInput');
+            const otherGradeField = document.getElementById('otherGrade');
+            
+            if (this.value === 'Lainnya') {
+                otherGradeInputDiv.style.display = 'block';
+                otherGradeField.setAttribute('required', 'required');
+                otherGradeField.focus();
+            } else {
+                otherGradeInputDiv.style.display = 'none';
+                otherGradeField.removeAttribute('required');
+                otherGradeField.value = '';
+            }
+        });
+
+        function generateRegID() {
+            const date = new Date();
+            const year = date.getFullYear().toString().substr(-2);
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `RAF-${year}${month}-${random}`;
+        }
+
+        function editForm() {
+            document.getElementById('printableSection').style.display = 'none';
+            document.querySelector('.card').style.display = 'block';
+            document.querySelector('.header').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showStatus(msg, type) {
+            const el = document.getElementById('statusMessage');
+            el.className = type === 'success' ? 'status-success' : 'status-error';
+            el.textContent = msg;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 5000);
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            document.querySelector('.card').style.display = 'none';
+            const regId = generateRegID();
+            document.getElementById('regIdDisplay').textContent = regId;
+            document.getElementById('printDate').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            const data = {
+                name: document.getElementById('studentName').value,
+                grade: document.getElementById('gradeLevel').value === 'Lainnya' ? document.getElementById('otherGrade').value : document.getElementById('gradeLevel').value,
+                school: document.getElementById('schoolName').value || '-',
+                parent: document.getElementById('parentName').value,
+                phone: document.getElementById('parentPhone').value,
+                email: document.getElementById('email').value || '-',
+                address: document.getElementById('address').value || '-',
+                style: document.querySelector('input[name="learningStyle"]:checked')?.value || '-',
+                time: document.getElementById('preferredTime').value || '-',
+                programs: Array.from(document.querySelectorAll('input[name="program"]:checked')).map(cb => cb.value)
+            };
+            
+            const extraData = {
+                academic: document.getElementById('academicPerformance').value || '-',
+                referral: document.getElementById('referralSource').value || '-',
+                needs: document.getElementById('specialNeeds').value || '-',
+                payment: document.getElementById('paymentPreference').value || '-',
+                job: document.getElementById('parentOccupation').value || '-',
+                interests: document.getElementById('interests').value || '-',
+                challenges: document.getElementById('challenges').value || '-'
+            };
+
+            document.getElementById('printStudentName').textContent = data.name;
+            document.getElementById('printGradeLevel').textContent = data.grade;
+            document.getElementById('printSchoolName').textContent = data.school;
+            document.getElementById('printParentName').textContent = data.parent;
+            document.getElementById('printParentPhone').textContent = data.phone;
+            document.getElementById('printEmail').textContent = data.email;
+            document.getElementById('printAddress').textContent = data.address;
+            document.getElementById('printLearningStyle').textContent = data.style;
+            document.getElementById('printPreferredTime').textContent = data.time;
+            document.getElementById('printParentJob').textContent = extraData.job;
+            document.getElementById('printAcademic').textContent = extraData.academic;
+            
+            document.getElementById('printInterests').textContent = extraData.interests;
+            document.getElementById('printChallenges').textContent = extraData.challenges;
+            document.getElementById('printSpecialNeeds').textContent = extraData.needs;
+            document.getElementById('printPaymentPreference').textContent = extraData.payment;
+            document.getElementById('printReferralSource').textContent = extraData.referral;
+
+            const programContainer = document.getElementById('printPrograms');
+            programContainer.innerHTML = '';
+            if (data.programs.length > 0) {
+                data.programs.forEach(prog => {
+                    const span = document.createElement('span');
+                    span.textContent = prog;
+                    programContainer.appendChild(span);
+                });
+            } else {
+                programContainer.innerHTML = '<span>Tidak ada program dipilih</span>';
+            }
+
+            const qrContainer = document.getElementById("qrcode");
+            qrContainer.innerHTML = "";
+            
+            // Smaller QR for print
+            try {
+                new QRCode(qrContainer, {
+                    text: regId,
+                    width: 70, 
+                    height: 70,
+                    colorDark : "#000000",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.L
+                });
+            } catch (err) { console.error("QR Error", err); }
+
+            // Compact Barcode
+            try {
+                JsBarcode("#barcode", regId, {
+                    format: "CODE128",
+                    width: 1.2,
+                    height: 30,
+                    fontSize: 12,
+                    displayValue: true,
+                    lineColor: "#000"
+                });
+            } catch (err) { console.error("Barcode Error", err); }
+
+            document.getElementById('printableSection').style.display = 'block';
+            window.scrollTo(0, 0);
+        });
+
+        // Fixed One-Page PDF Logic
+        document.getElementById('pdfButton').addEventListener('click', function() {
+            const element = document.getElementById('paperContent');
+            const btn = this;
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Proses...';
+            btn.disabled = true;
+
+            const options = {
+                scale: 2, // High quality
+                useCORS: true,
+                logging: false,
+                scrollY: 0,
+                // Ensure we capture mostly the A4 width to prevent overflow
+                windowWidth: 1000 
+            };
+
+            html2canvas(element, options).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                
+                // A4 Size
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pdfWidth = 210;
+                const pdfHeight = 297;
+                
+                // Calculate dimensions to fit width
+                const imgProps = pdf.getImageProperties(imgData);
+                const imgHeight = (imgProps.height * pdfWidth) / imgProps.width;
+                
+                // If the content is taller than A4, we shrink it to fit the page height
+                // This ensures "One Page" regardless of length
+                if (imgHeight > pdfHeight) {
+                    const scaledWidth = pdfWidth * (pdfHeight / imgHeight);
+                    const xOffset = (pdfWidth - scaledWidth) / 2; // Center it
+                    pdf.addImage(imgData, 'PNG', xOffset, 0, scaledWidth, pdfHeight);
+                } else {
+                    // Fits vertically, just add normally
+                    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, imgHeight);
+                }
+
+                const fileName = `Formulir_${document.getElementById('studentName').value.replace(/[^a-z0-9]/gi, '_')}.pdf`;
+                pdf.save(fileName);
+                
+                showStatus("PDF berhasil didownload (1 Halaman)!", "success");
+            }).catch(err => {
+                console.error(err);
+                showStatus("Gagal membuat PDF. Gunakan tombol Cetak.", "error");
+            }).finally(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
